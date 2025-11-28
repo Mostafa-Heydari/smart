@@ -1,0 +1,108 @@
+# Docker Compose Configuration
+# Smart Meeting Room Manager - Complete Stack
+# تمام داده‌ها و تنظیمات داخل این پوشه هستند
+
+version: '3.9'
+
+services:
+  # PostgreSQL Database with persistent volume in project directory
+  postgres:
+    image: postgres:17-alpine
+    container_name: smart-meeting-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-smart_room_manager}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Database data stored in project folder (self-contained)
+      - ./database/postgres_data:/var/lib/postgresql/data
+      # SQL migrations scripts
+      - ./database/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql
+      - ./database/002_audit_system.sql:/docker-entrypoint-initdb.d/002_audit_system.sql
+      - ./database/003_add_booking_participants.sql:/docker-entrypoint-initdb.d/003_add_booking_participants.sql
+      - ./database/004_create_rooms_and_equipment_tables.sql:/docker-entrypoint-initdb.d/004_create_rooms_and_equipment_tables.sql
+      - ./database/005_init_data.sql:/docker-entrypoint-initdb.d/005_init_data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-smart_room_manager}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - smart-meeting-network
+    restart: unless-stopped
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart-meeting-backend
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: ${PORT:-5000}
+      DB_HOST: postgres
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-smart_room_manager}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-your_super_secret_jwt_key_change_in_production}
+      JWT_EXPIRY: ${JWT_EXPIRY:-7d}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      GMAIL_USER: ${GMAIL_USER:-smartmeetingrm@gmail.com}
+      GMAIL_PASSWORD: ${GMAIL_PASSWORD:-rcio jqyx gwvv sanm}
+      SMS_PROVIDER: ${SMS_PROVIDER:-kavenegar}
+      SMS_API_KEY: ${SMS_API_KEY:-}
+    ports:
+      - "${PORT:-5000}:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/logs:/app/logs
+      - /app/node_modules
+    networks:
+      - smart-meeting-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Frontend Web Application
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: smart-meeting-frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
+      VITE_GEMINI_API_KEY: ${VITE_GEMINI_API_KEY:-}
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./index.html:/app/index.html
+      - /app/node_modules
+    networks:
+      - smart-meeting-network
+    restart: unless-stopped
+
+volumes:
+  # Named volume for PostgreSQL data inside project
+  postgres_data:
+    driver: local
+
+networks:
+  smart-meeting-network:
+    driver: bridge
+

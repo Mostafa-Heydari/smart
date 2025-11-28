@@ -1,0 +1,21 @@
+{
+  "email": {
+    "service": "gmail",
+    "user": "smartmeetingrm@gmail.com",
+    "password": "",
+    "enabled": true
+  },
+  "app": {
+    "name": "هوشمند مدیریت جلسات",
+    "language": "fa",
+    "timezone": "Asia/Tehran"
+  },
+  "holidays": [
+    {
+      "date": "1400-01-01",
+      "name": "سال نو",
+      "type": "national"
+    }
+  ],
+  "lastUpdated": "2025-11-19T08:00:00Z"
+}

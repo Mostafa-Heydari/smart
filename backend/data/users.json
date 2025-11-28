@@ -1,0 +1,86 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "email": "ali@company.com",
+      "name": "علی رضایی",
+      "password": "hashed_password_1",
+      "role": "user",
+      "permissions": ["view:bookings", "create:bookings", "edit:own_bookings", "delete:own_bookings"],
+      "isActive": true,
+      "isLocked": false,
+      "createdAt": "2025-11-19T08:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    },
+    {
+      "id": "user-2",
+      "email": "fatemeh@company.com",
+      "name": "فاطمه احمدی",
+      "password": "hashed_password_2",
+      "role": "user",
+      "permissions": ["view:bookings", "create:bookings", "edit:own_bookings", "delete:own_bookings"],
+      "isActive": true,
+      "isLocked": false,
+      "createdAt": "2025-11-19T08:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    },
+    {
+      "id": "user-admin",
+      "email": "admin@company.com",
+      "name": "مدیر سیستم",
+      "password": "hashed_admin_password",
+      "role": "admin",
+      "permissions": ["*"],
+      "isActive": true,
+      "isLocked": false,
+      "createdAt": "2025-11-19T08:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    },
+    {
+      "id": "user-manager",
+      "email": "manager@company.com",
+      "name": "مدیر رزرو",
+      "password": "hashed_manager_password",
+      "role": "manager",
+      "permissions": ["view:all_bookings", "approve:bookings", "reject:bookings", "view:users", "view:reports"],
+      "isActive": true,
+      "isLocked": false,
+      "createdAt": "2025-11-19T08:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    }
+    ,
+    {
+      "id": "user-admin-local",
+      "email": "admin@smartroom.local",
+      "name": "مدیر سیستم (لوکال)",
+      "password": "admin123",
+      "role": "admin",
+      "permissions": ["*"],
+      "isActive": true,
+      "isLocked": false,
+      "createdAt": "2025-11-21T00:00:00Z",
+      "updatedAt": "2025-11-21T00:00:00Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "name": "مدیر سیستم",
+      "description": "دسترسی کامل به تمام بخش‌ها",
+      "permissions": ["*"]
+    },
+    {
+      "id": "manager",
+      "name": "مدیر رزرو",
+      "description": "تأیید/رد رزرو و دیدن گزارشات",
+      "permissions": ["view:all_bookings", "approve:bookings", "reject:bookings", "view:users", "view:reports"]
+    },
+    {
+      "id": "user",
+      "name": "کاربر عادی",
+      "description": "ایجاد و مدیریت رزرو‌های خود",
+      "permissions": ["view:bookings", "create:bookings", "edit:own_bookings", "delete:own_bookings"]
+    }
+  ],
+  "lastUpdated": "2025-11-19T08:00:00Z"
+}

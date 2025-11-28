@@ -1,0 +1,73 @@
+{
+  "rooms": [
+    {
+      "id": "room-1",
+      "name": "اتاق خلیج فارس",
+      "capacity": 10,
+      "floor": 2,
+      "location": "بلوک A",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80",
+      "equipment": ["پروژکتور", "تخته سفید", "ویدئو کنفرانس"],
+      "amenities": ["WiFi", "صندلی‌های راحت", "میز", "آب سرد"],
+      "description": "اتاق بزرگ با نور طبیعی و امکانات کامل",
+      "isActive": true,
+      "hourlyRate": 150000,
+      "maxDailyBookings": 5,
+      "bookings": [],
+      "createdAt": "2025-01-01T00:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    },
+    {
+      "id": "room-2",
+      "name": "اتاق البرز",
+      "capacity": 6,
+      "floor": 1,
+      "location": "بلوک B",
+      "imageUrl": "https://images.unsplash.com/photo-1560439514-4e9413603b63?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+      "equipment": ["پروژکتور", "تخته سفید"],
+      "amenities": ["WiFi", "صندلی", "میز", "آب سرد"],
+      "description": "اتاق متوسط برای جلسات تیمی",
+      "isActive": true,
+      "hourlyRate": 120000,
+      "maxDailyBookings": 6,
+      "bookings": [],
+      "createdAt": "2025-01-01T00:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    },
+    {
+      "id": "room-3",
+      "name": "اتاق زاگرس",
+      "capacity": 4,
+      "floor": 1,
+      "location": "بلوک A",
+      "imageUrl": "https://images.unsplash.com/photo-1590487988256-5ed24d573853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+      "equipment": ["تخته سفید"],
+      "amenities": ["WiFi", "صندلی", "میز"],
+      "description": "اتاق کوچک برای جلسات فوری",
+      "isActive": true,
+      "hourlyRate": 80000,
+      "maxDailyBookings": 8,
+      "bookings": [],
+      "createdAt": "2025-01-01T00:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    },
+    {
+      "id": "room-4",
+      "name": "اتاق تورس",
+      "capacity": 8,
+      "floor": 2,
+      "location": "بلوک B",
+      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+      "equipment": ["پروژکتور", "ویدئو کنفرانس"],
+      "amenities": ["WiFi", "صندلی‌های راحت", "میز", "آب سرد", "تخته‌سفید"],
+      "description": "اتاق متوسط برای جلسات آموزشی",
+      "isActive": true,
+      "hourlyRate": 100000,
+      "maxDailyBookings": 5,
+      "bookings": [],
+      "createdAt": "2025-01-01T00:00:00Z",
+      "updatedAt": "2025-11-19T08:00:00Z"
+    }
+  ],
+  "lastUpdated": "2025-11-19T08:00:00Z"
+}
